@@ -1,0 +1,73 @@
+@import '../../shared/styles/variables';
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: $spacing-lg;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-xl;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $color-border;
+}
+
+.editBtn {
+  padding: 8px $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  color: $color-text;
+  font-size: 14px;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+}
+
+.backBtn {
+  color: $color-primary;
+  font-size: 16px;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-sm;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-xl;
+}
+
+.id {
+  color: $color-text-muted;
+  font-size: 14px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.description {
+  color: $color-text-muted;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.state {
+  text-align: center;
+  padding: $spacing-xl;
+  color: $color-text-muted;
+}

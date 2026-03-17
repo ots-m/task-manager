@@ -1,0 +1,78 @@
+@import '../../shared/styles/variables';
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: $color-text-muted;
+}
+
+.input,
+.textarea {
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  padding: $spacing-sm $spacing-md;
+  color: $color-text;
+  font-family: inherit;
+  font-size: 15px;
+  transition: border-color 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.error {
+  color: $color-danger;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+}
+
+.cancelBtn {
+  padding: 8px $spacing-md;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  font-size: 14px;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.submitBtn {
+  padding: 8px $spacing-md;
+  background: $color-primary;
+  border-radius: $radius-sm;
+  color: #fff;
+  font-size: 14px;
+  transition: opacity 0.2s;
+
+  &:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

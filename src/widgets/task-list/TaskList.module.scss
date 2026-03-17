@@ -1,0 +1,43 @@
+@import '../../shared/styles/variables';
+
+.scrollContainer {
+  height: 100%;
+  overflow-y: auto;
+  position: relative;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $color-border;
+    border-radius: 3px;
+  }
+}
+
+.innerContainer {
+  position: relative;
+  width: 100%;
+}
+
+.virtualRow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.state {
+  text-align: center;
+  padding: $spacing-xl;
+  color: $color-text-muted;
+}
+
+.loadingMore {
+  text-align: center;
+  padding: $spacing-md;
+  color: $color-text-muted;
+  font-size: 14px;
+}

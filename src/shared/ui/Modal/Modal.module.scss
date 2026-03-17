@@ -1,0 +1,26 @@
+@import '../../styles/variables';
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-xl;
+  width: 100%;
+  max-width: 480px;
+}
+
+.heading {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: $spacing-lg;
+}

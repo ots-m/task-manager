@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./modal.module.scss";
+import styles from "./Modal.module.scss";
 
 interface Props {
   title: string;

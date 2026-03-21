@@ -7,18 +7,22 @@ export interface FetchTasksResponse {
 }
 
 export async function fetchTasks(page: number): Promise<FetchTasksResponse> {
-  const response = await fetch(
-    `${BASE_URL}/tasks?_page=${page}&_per_page=${TASKS_PER_PAGE}`,
-  );
+  try {
+    const response = await fetch(
+      `${BASE_URL}/tasks?_page=${page}&_per_page=${TASKS_PER_PAGE}&_sort=-createdAt`,
+    );
 
-  if (!response.ok) throw new Error("Ошибка при загрузке задач");
+    if (!response.ok) throw new Error("Ошибка при загрузке задач");
 
-  const json = await response.json();
+    const json = await response.json();
 
-  return {
-    data: json.data,
-    nextPage: json.next,
-  };
+    return {
+      data: json.data,
+      nextPage: json.next,
+    };
+  } catch (error) {
+    throw error instanceof Error ? error : new Error("Неизвестная ошибка");
+  }
 }
 
 // GET /tasks/:id
@@ -35,7 +39,10 @@ export async function createTask(dto: CreateTaskDto): Promise<Task> {
   const response = await fetch(`${BASE_URL}/tasks`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...dto }),
+    body: JSON.stringify({
+      ...dto,
+      createdAt: new Date().toISOString(),
+    }),
   });
 
   if (!response.ok) throw new Error("Ошибка при создании задачи");

@@ -1,2 +1,2 @@
-export const BASE_URL = "http://localhost:3001";
+export const BASE_URL = import.meta.env.VITE_API_URL ?? "";
 export const TASKS_PER_PAGE = 10;

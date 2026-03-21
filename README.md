@@ -33,8 +33,6 @@ npm install
 npm run dev
 ```
 
-Запускает одновременно Vite на `http://localhost:5173` и json-server на `http://localhost:3001`.
-
 ## Структура проекта
 
 ```

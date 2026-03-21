@@ -1,17 +1,28 @@
-import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createTask } from "../../entities/task";
 import { Modal } from "../../shared/ui";
 import styles from "./CreateTaskForm.module.scss";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  taskSchema,
+  type TaskFormData,
+} from "../../entities/task/model/validation";
+import { useForm } from "react-hook-form";
 
 interface Props {
   onClose: () => void;
 }
 
 export function CreateTaskForm({ onClose }: Props) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
   const queryClient = useQueryClient();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<TaskFormData>({
+    resolver: zodResolver(taskSchema),
+  });
 
   const mutation = useMutation({
     mutationFn: createTask,
@@ -19,37 +30,42 @@ export function CreateTaskForm({ onClose }: Props) {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
       onClose();
     },
+    onError: (error) => {
+      console.error("Ошибка создания:", error.message);
+    },
   });
 
-  function handleSubmit(e: React.SubmitEvent) {
-    e.preventDefault();
-    if (!title.trim() || !description.trim()) return;
-    mutation.mutate({ title: title.trim(), description: description.trim() });
+  function onSubmit(data: TaskFormData) {
+    mutation.mutate(data);
   }
 
   return (
     <Modal title="Новая задача" onClose={onClose}>
-      <form onSubmit={handleSubmit} className={styles.form}>
+      <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
         <label className={styles.label}>
           Заголовок
           <input
             className={styles.input}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            {...register("title")}
             placeholder="Введите заголовок"
             autoFocus
           />
+          {errors.title && (
+            <span className={styles.error}>{errors.title.message}</span>
+          )}
         </label>
-
+        
         <label className={styles.label}>
           Описание
           <textarea
             className={styles.textarea}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
+            {...register("description")}
             placeholder="Введите описание"
             rows={4}
           />
+          {errors.description && (
+            <span className={styles.error}>{errors.description.message}</span>
+          )}
         </label>
 
         {mutation.isError && (
@@ -63,7 +79,7 @@ export function CreateTaskForm({ onClose }: Props) {
           <button
             type="submit"
             className={styles.submitBtn}
-            disabled={mutation.isPending}
+            disabled={mutation.isPending || isSubmitting}
           >
             {mutation.isPending ? "Создание..." : "Создать"}
           </button>

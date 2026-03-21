@@ -18,6 +18,9 @@ export function DeleteTaskButton({ taskId }: Props) {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
       navigate("/");
     },
+    onError: (error) => {
+      console.error("Ошибка создания:", error.message);
+    },
   });
 
   function handleClick() {
